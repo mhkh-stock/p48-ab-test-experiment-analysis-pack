@@ -1,0 +1,10 @@
+# Pinned to the exact versions that built this delivery (verified Dec 2026).
+openpyxl==3.1.2
+reportlab==5.0.1
+matplotlib==3.6.3
+numpy==1.26.4
+scipy==1.11.4
+statsmodels==0.15.0
+# Python 3.12. statsmodels is used only by src/checks.py as an
+# independent cross-check; the analysis itself needs scipy + numpy,
+# openpyxl only for the workbook, reportlab + matplotlib for PDF/charts.

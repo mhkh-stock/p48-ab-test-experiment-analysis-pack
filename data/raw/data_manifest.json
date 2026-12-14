@@ -1,0 +1,48 @@
+{
+  "sample": true,
+  "business": "Hazara Bazaar Online, Abbottabad (fictional)",
+  "seed": 48,
+  "main_experiment": {
+    "id": "EXP-01-checkout",
+    "change": "one-page checkout (treatment) vs three-step checkout (control)",
+    "start": "2026-10-05",
+    "days": 35,
+    "randomisation_unit": "visitor",
+    "planned_treatment_share": 0.5,
+    "primary_metric": "conversion rate (orders / assigned visitors)",
+    "design_baseline_rate": 0.048,
+    "mde_relative": 0.1,
+    "alpha_two_sided": 0.05,
+    "power": 0.8,
+    "expected_visitors_per_day": 2050
+  },
+  "guardrail_margins": {
+    "refund_rate_pp": 1.5,
+    "page_error_rate_pp": 0.5,
+    "mean_latency_ms": 200
+  },
+  "planted_truth_demo_only": {
+    "base_conversion_by_segment": {
+      "mobile/new": 0.035,
+      "mobile/returning": 0.0534,
+      "desktop/new": 0.0478,
+      "desktop/returning": 0.0718
+    },
+    "treatment_multiplier_by_segment": {
+      "mobile/new": 1.2,
+      "mobile/returning": 1.14,
+      "desktop/new": 1.06,
+      "desktop/returning": 1.02
+    },
+    "novelty": "+4% relative in week 1, decaying exp(-day/7)",
+    "refund_rate": {
+      "control": 0.032,
+      "treatment": 0.034
+    },
+    "page_error_rate": {
+      "control": 0.008,
+      "treatment": 0.009
+    },
+    "latency_shift_ms": 70
+  }
+}

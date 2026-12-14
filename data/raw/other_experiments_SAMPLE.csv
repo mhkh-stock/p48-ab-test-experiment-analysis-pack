@@ -1,0 +1,5 @@
+experiment_id,arm,assigned_visitors,conversions,planned_treatment_share,note
+EXP-02-banner-BROKEN,control,12480,612,0.5,assignment bug: bot filter dropped treatment visitors
+EXP-02-banner-BROKEN,treatment,11520,590,0.5,assignment bug: bot filter dropped treatment visitors
+EXP-03-shipping-threshold,control,1850,92,0.5,stopped after 2 days for a sale event; underpowered
+EXP-03-shipping-threshold,treatment,1830,103,0.5,stopped after 2 days for a sale event; underpowered

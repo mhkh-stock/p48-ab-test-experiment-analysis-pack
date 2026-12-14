@@ -1,0 +1,406 @@
+{
+  "sample": true,
+  "business": "Hazara Bazaar Online, Abbottabad (fictional)",
+  "experiment": "EXP-01-checkout",
+  "period": {
+    "start": "2026-10-05",
+    "end": "2026-11-08",
+    "days": 35
+  },
+  "design": {
+    "id": "EXP-01-checkout",
+    "change": "one-page checkout (treatment) vs three-step checkout (control)",
+    "start": "2026-10-05",
+    "days": 35,
+    "randomisation_unit": "visitor",
+    "planned_treatment_share": 0.5,
+    "primary_metric": "conversion rate (orders / assigned visitors)",
+    "design_baseline_rate": 0.048,
+    "mde_relative": 0.1,
+    "alpha_two_sided": 0.05,
+    "power": 0.8,
+    "expected_visitors_per_day": 2050,
+    "required_n_per_arm": 32607,
+    "required_total": 65214,
+    "planned_days_at_expected_traffic": 32,
+    "actual_days": 35,
+    "actual_n_per_arm_min": 35928,
+    "power_at_mde_actual_n": 0.8366638045747963,
+    "power_curve": [
+      {
+        "rel_lift": 0.02,
+        "power": 0.0823784183320822
+      },
+      {
+        "rel_lift": 0.04,
+        "power": 0.20500982047328864
+      },
+      {
+        "rel_lift": 0.06,
+        "power": 0.3960190663763518
+      },
+      {
+        "rel_lift": 0.08,
+        "power": 0.614648586138678
+      },
+      {
+        "rel_lift": 0.1,
+        "power": 0.8000000974872052
+      },
+      {
+        "rel_lift": 0.12,
+        "power": 0.9172711412967001
+      },
+      {
+        "rel_lift": 0.15,
+        "power": 0.9859577648497062
+      },
+      {
+        "rel_lift": 0.2,
+        "power": 0.9997858678746655
+      }
+    ],
+    "sensitivity_n_per_arm": {
+      "0.05": 127487,
+      "0.08": 50490,
+      "0.1": 32607,
+      "0.12": 22848,
+      "0.15": 14818
+    }
+  },
+  "srm": {
+    "n_control": 36057,
+    "n_treatment": 35928,
+    "observed_treatment_share": 0.49910397999583245,
+    "planned_treatment_share": 0.5,
+    "chi2": 0.231173161075224,
+    "p_value": 0.6306553084020267
+  },
+  "primary_conversion": {
+    "n_control": 36057,
+    "x_control": 1791,
+    "rate_control": 0.04967135368999085,
+    "n_treatment": 35928,
+    "x_treatment": 1945,
+    "rate_treatment": 0.054136049877532844,
+    "diff": 0.004464696187541993,
+    "rel_lift": 0.08988472944399868,
+    "se_diff": 0.001653594086555136,
+    "z": 2.700055255943361,
+    "p_value": 0.006932796054816875,
+    "ci_low": 0.0012237113328455174,
+    "ci_high": 0.007705681042238469
+  },
+  "revenue_per_visitor": {
+    "n_control": 36057,
+    "mean_control": 242.80464264913886,
+    "sd_control": 1263.9093452377558,
+    "n_treatment": 35928,
+    "mean_treatment": 262.1436762413716,
+    "sd_treatment": 1301.7027556138114,
+    "diff": 19.339033592232767,
+    "rel_lift": 0.07964853299851578,
+    "se_diff": 9.563773116887692,
+    "t": 2.0221133809713594,
+    "df": 71904.51716780331,
+    "p_value": 0.04316833532511339,
+    "ci_low": 0.5940671939426458,
+    "ci_high": 38.083999990522884
+  },
+  "aov_pkr": {
+    "control": 4888.222780569514,
+    "treatment": 4842.312596401029,
+    "diff": -45.9101841684851
+  },
+  "guardrails": {
+    "refund_rate": {
+      "n_control": 1791,
+      "x_control": 68,
+      "rate_control": 0.03796761585706309,
+      "n_treatment": 1945,
+      "x_treatment": 68,
+      "rate_treatment": 0.03496143958868895,
+      "diff": -0.0030061762683741416,
+      "rel_lift": -0.0791773778920307,
+      "se_diff": 0.006143357045972666,
+      "z": -0.49012264323322535,
+      "p_value": 0.6240471160564924,
+      "ci_low": -0.015046934822650944,
+      "ci_high": 0.00903458228590266,
+      "margin_pp": 1.5,
+      "within_margin": true
+    },
+    "page_error_rate": {
+      "n_control": 36057,
+      "x_control": 286,
+      "rate_control": 0.007931885625537344,
+      "n_treatment": 35928,
+      "x_treatment": 332,
+      "rate_treatment": 0.009240703629481185,
+      "diff": 0.0013088180039438416,
+      "rel_lift": 0.16500717051819264,
+      "se_diff": 0.0006877942128981525,
+      "z": 1.903130734280247,
+      "p_value": 0.057023488472723316,
+      "ci_low": -3.923388211161168e-05,
+      "ci_high": 0.002656869889999295,
+      "margin_pp": 0.5,
+      "within_margin": true
+    },
+    "mean_latency_ms": {
+      "n_control": 36057,
+      "mean_control": 1500.6096181046676,
+      "sd_control": 467.51508113890077,
+      "n_treatment": 35928,
+      "mean_treatment": 1565.649660431975,
+      "sd_treatment": 470.472716217285,
+      "diff": 65.04004232730745,
+      "rel_lift": 0.04334241333829096,
+      "se_diff": 3.4960810657480916,
+      "t": 18.603699715238204,
+      "df": 71975.95940805427,
+      "p_value": 4.550924011738188e-77,
+      "ci_low": 58.18773412141118,
+      "ci_high": 71.89235053320371,
+      "margin": 200,
+      "within_margin": true
+    }
+  },
+  "segments": [
+    {
+      "n_control": 24578,
+      "x_control": 1114,
+      "rate_control": 0.045325087476605096,
+      "n_treatment": 24275,
+      "x_treatment": 1247,
+      "rate_treatment": 0.0513697219361483,
+      "diff": 0.006044634459543202,
+      "rel_lift": 0.1333617825373903,
+      "se_diff": 0.00194113317779389,
+      "z": 3.11480915834756,
+      "p_value": 0.0018406395558618475,
+      "ci_low": 0.0022400833418713927,
+      "ci_high": 0.009849185577215012,
+      "segment": "mobile",
+      "p_holm": 0.00736255822344739,
+      "p_bonferroni": 0.00736255822344739
+    },
+    {
+      "n_control": 11479,
+      "x_control": 677,
+      "rate_control": 0.05897726282777246,
+      "n_treatment": 11653,
+      "x_treatment": 698,
+      "rate_treatment": 0.05989873852226894,
+      "diff": 0.0009214756944964861,
+      "rel_lift": 0.015624253319239532,
+      "se_diff": 0.003109201116404046,
+      "z": 0.2963538150933531,
+      "p_value": 0.7669598921287883,
+      "ci_low": -0.005172446514347172,
+      "ci_high": 0.0070153979033401445,
+      "segment": "desktop",
+      "p_holm": 0.7669598921287883,
+      "p_bonferroni": 1.0
+    },
+    {
+      "n_control": 19832,
+      "x_control": 794,
+      "rate_control": 0.04003630496167809,
+      "n_treatment": 19814,
+      "x_treatment": 883,
+      "rate_treatment": 0.04456444937922681,
+      "diff": 0.004528144417548716,
+      "rel_lift": 0.11310095729071301,
+      "se_diff": 0.0020215975207238295,
+      "z": 2.2397945478123518,
+      "p_value": 0.025104264006621243,
+      "ci_low": 0.0005658860856945442,
+      "ci_high": 0.008490402749402888,
+      "segment": "new",
+      "p_holm": 0.07531279201986373,
+      "p_bonferroni": 0.10041705602648497
+    },
+    {
+      "n_control": 16225,
+      "x_control": 997,
+      "rate_control": 0.061448382126348226,
+      "n_treatment": 16114,
+      "x_treatment": 1062,
+      "rate_treatment": 0.0659054238550329,
+      "diff": 0.00445704172868467,
+      "rel_lift": 0.07253310135196467,
+      "se_diff": 0.0027156845313590786,
+      "z": 1.641337594324271,
+      "p_value": 0.10072735631068963,
+      "ci_low": -0.0008656021461516594,
+      "ci_high": 0.009779685603521,
+      "segment": "returning",
+      "p_holm": 0.20145471262137926,
+      "p_bonferroni": 0.4029094252427585
+    }
+  ],
+  "interaction_device": {
+    "contrast": "mobile diff - desktop diff",
+    "diff": 0.005123158765046716,
+    "se": 0.0036653962399964854,
+    "z": 1.3977093960929114,
+    "p_value": 0.1622003515184306
+  },
+  "weekly": [
+    {
+      "n_control": 7181,
+      "x_control": 352,
+      "rate_control": 0.04901824258459825,
+      "n_treatment": 7134,
+      "x_treatment": 396,
+      "rate_treatment": 0.05550883095037847,
+      "diff": 0.006490588365780224,
+      "rel_lift": 0.1324116904962153,
+      "se_diff": 0.0037202790006445772,
+      "z": 1.7448015869928726,
+      "p_value": 0.08101941248474938,
+      "ci_low": -0.0008010244879238116,
+      "ci_high": 0.01378220121948426,
+      "week": 1
+    },
+    {
+      "n_control": 7159,
+      "x_control": 341,
+      "rate_control": 0.04763235088699539,
+      "n_treatment": 7198,
+      "x_treatment": 415,
+      "rate_treatment": 0.0576549041400389,
+      "diff": 0.010022553253043506,
+      "rel_lift": 0.21041483501037672,
+      "se_diff": 0.0037262063984610946,
+      "z": 2.6884131249331005,
+      "p_value": 0.00717925140411281,
+      "ci_low": 0.002719322913097055,
+      "ci_high": 0.017325783592989957,
+      "week": 2
+    },
+    {
+      "n_control": 7047,
+      "x_control": 354,
+      "rate_control": 0.05023414218816517,
+      "n_treatment": 7305,
+      "x_treatment": 381,
+      "rate_treatment": 0.05215605749486653,
+      "diff": 0.001921915306701355,
+      "rel_lift": 0.03825914453763969,
+      "se_diff": 0.003679367472712098,
+      "z": 0.5221776941064687,
+      "p_value": 0.6015466151764159,
+      "ci_low": -0.005289512425702517,
+      "ci_high": 0.009133343039105228,
+      "week": 3
+    },
+    {
+      "n_control": 7389,
+      "x_control": 386,
+      "rate_control": 0.0522398159426174,
+      "n_treatment": 7226,
+      "x_treatment": 385,
+      "rate_treatment": 0.05327982286188763,
+      "diff": 0.0010400069192702255,
+      "rel_lift": 0.019908318980538072,
+      "se_diff": 0.0036987984609182494,
+      "z": 0.2812026869352443,
+      "p_value": 0.7785549439051348,
+      "ci_low": -0.006209504850201726,
+      "ci_high": 0.008289518688742177,
+      "week": 4
+    },
+    {
+      "n_control": 7281,
+      "x_control": 358,
+      "rate_control": 0.04916907018266722,
+      "n_treatment": 7065,
+      "x_treatment": 368,
+      "rate_treatment": 0.05208775654635527,
+      "diff": 0.0029186863636880556,
+      "rel_lift": 0.059360210653666846,
+      "se_diff": 0.0036619184424855314,
+      "z": 0.7973473896783569,
+      "p_value": 0.4252493048165529,
+      "ci_low": -0.004258541897906596,
+      "ci_high": 0.010095914625282707,
+      "week": 5
+    }
+  ],
+  "first_cumulative_significant_day": 8,
+  "peeking": {
+    "sims": 20000,
+    "days": 35,
+    "false_positive_if_peek_daily": 0.2864,
+    "false_positive_final_only": 0.04975,
+    "bonferroni_alpha_per_look": 0.0014285714285714286,
+    "bonferroni_z_threshold": 3.188815258638476
+  },
+  "other_experiments": {
+    "EXP-02-banner-BROKEN": {
+      "srm": {
+        "n_control": 12480,
+        "n_treatment": 11520,
+        "observed_treatment_share": 0.48,
+        "planned_treatment_share": 0.5,
+        "chi2": 38.4,
+        "p_value": 5.763239628510765e-10
+      },
+      "primary": {
+        "n_control": 12480,
+        "x_control": 612,
+        "rate_control": 0.04903846153846154,
+        "n_treatment": 11520,
+        "x_treatment": 590,
+        "rate_treatment": 0.051215277777777776,
+        "diff": 0.0021768162393162385,
+        "rel_lift": 0.04438997821350761,
+        "se_diff": 0.0028204172043741335,
+        "z": 0.7724320995941071,
+        "p_value": 0.4398585481766444,
+        "ci_low": -0.0033510999026342084,
+        "ci_high": 0.0077047323812666855
+      },
+      "note": "assignment bug: bot filter dropped treatment visitors",
+      "required_n_per_arm_mde10": 31880,
+      "achieved_power_mde10": 0.3913141857694738
+    },
+    "EXP-03-shipping-threshold": {
+      "srm": {
+        "n_control": 1850,
+        "n_treatment": 1830,
+        "observed_treatment_share": 0.49728260869565216,
+        "planned_treatment_share": 0.5,
+        "chi2": 0.10869565217391304,
+        "p_value": 0.7416340316484613
+      },
+      "primary": {
+        "n_control": 1850,
+        "x_control": 92,
+        "rate_control": 0.04972972972972973,
+        "n_treatment": 1830,
+        "x_treatment": 103,
+        "rate_treatment": 0.05628415300546448,
+        "diff": 0.006554423275734751,
+        "rel_lift": 0.13180090282727489,
+        "se_diff": 0.007387112088676115,
+        "z": 0.8874647370485543,
+        "p_value": 0.37482874322167403,
+        "ci_low": -0.00792405036783089,
+        "ci_high": 0.02103289691930039
+      },
+      "note": "stopped after 2 days for a sale event; underpowered",
+      "required_n_per_arm_mde10": 31413,
+      "achieved_power_mde10": 0.09959664506941468
+    }
+  },
+  "decision_rule_checks": {
+    "srm_p_above_0.001": true,
+    "primary_p_below_0.05": true,
+    "primary_ci_excludes_zero": true,
+    "guardrails_within_margins": true
+  },
+  "decision": "SHIP"
+}

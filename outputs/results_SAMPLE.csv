@@ -1,0 +1,7 @@
+metric,control,treatment,diff_t_minus_c,ci95_low,ci95_high,p_value,method
+primary_conversion_rate_pct,4.9671,5.4136,0.4465,0.1224,0.7706,0.006933,two-proportion z
+revenue_per_visitor_pkr,242.8,262.14,19.34,0.59,38.08,0.043168,Welch t
+aov_pkr_descriptive,4888.22,4842.31,-45.91,,,,descriptive only (post-treatment subset)
+guardrail_refund_rate_pct,3.7968,3.4961,-0.3006,-1.5047,0.9035,0.624047,two-proportion z; margin +1.5pp on CI upper bound
+guardrail_page_error_rate_pct,0.7932,0.9241,0.1309,-0.0039,0.2657,0.057023,two-proportion z; margin +0.5pp on CI upper bound
+guardrail_mean_latency_ms,1500.6,1565.6,65.0,58.2,71.9,0.0,Welch t; margin +200ms on CI upper bound
