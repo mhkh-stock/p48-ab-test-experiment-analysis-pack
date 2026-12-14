@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Rebuild the whole P48 pack and run every check, in order.
 
-Run: python3 src/run_all.py
+Default rebuilds the SAMPLE data from seed 48 first — that
+OVERWRITES data/raw/*.csv, so never run the default on real client
+data. For client aggregates already in data/raw, use
+`python3 src/run_all.py --skip-generate`.
+
+Run: python3 src/run_all.py [--skip-generate]
 """
 import subprocess
 import sys
@@ -14,7 +19,8 @@ STEPS = ["generate_data.py", "build_db.py", "analysis.py",
 
 
 def main():
-    for step in STEPS:
+    steps = STEPS[1:] if "--skip-generate" in sys.argv[1:] else STEPS
+    for step in steps:
         print(f"== src/{step}")
         r = subprocess.run([sys.executable, str(ROOT / "src" / step)],
                            cwd=ROOT)

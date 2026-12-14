@@ -54,7 +54,8 @@ else spotted in the data is a hypothesis for a future test.
 
 ## Ship rule (mechanical, agreed before launch)
 
-Ship only if **all** hold at the fixed end date:
+Ship only if **all** hold at the fixed end date (relative-lift
+CIs in this pack use the log risk-ratio method):
 
 1. SRM check passes (chi-square p > 0.001 vs the planned split).
 2. Primary p < 0.05 (two-proportion z-test).

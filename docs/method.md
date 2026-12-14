@@ -37,8 +37,10 @@ The rules below are the deliverable; the numbers prove they work.
    test the difference of differences (here mobile-vs-desktop
    interaction p=0.16, so no desktop-specific claim).
 7. **Fixed run length.** Daily peeking with stop-at-p<0.05
-   inflates false positives from 5% to 28.6% over 35 looks
-   (20,000-simulation estimate under the null, seed 48). If
+   inflates false positives from ~5% to 29.2% over 35 looks
+   (20,000-simulation estimate under the null at the design
+   baseline 4.8% and 1,025 visitors/arm/day, seed 48;
+   Monte-Carlo SE ~0.3pp, so read it as ~29%, not an exact rate). If
    interim looks are unavoidable, pre-commit a sequential
    boundary: Bonferroni per-look alpha 0.05/35 = 0.0014
    (|z| > 3.19) is the simple conservative version; alpha-spending
@@ -58,8 +60,14 @@ The rules below are the deliverable; the numbers prove they work.
   `n = [z_a*sqrt(2*pbar*(1-pbar)) + z_b*sqrt(p1*(1-p1)+p2*(1-p2))]^2
   / (p2-p1)^2`, p2 = p1(1+MDE), pbar = (p1+p2)/2.
 - Two-proportion z: `z = (p_t - p_c) / sqrt(p_pool(1-p_pool)
-  (1/n_c + 1/n_t))`; CI uses unpooled SE
-  `sqrt(p_c(1-p_c)/n_c + p_t(1-p_t)/n_t)`.
+  (1/n_c + 1/n_t))`; diff CI uses unpooled SE
+  `sqrt(p_c(1-p_c)/n_c + p_t(1-p_t)/n_t)`; relative-lift CI uses
+  the log risk ratio, SE `sqrt((1-p_c)/x_c + (1-p_t)/x_t)` —
+  dividing the diff CI by the observed control rate understates
+  the upper bound and is not used.
+- Power is two-sided: both rejection tails count. (Omitting the
+  wrong-direction tail understates power at small lifts, e.g.
+  8.2% instead of 8.8% at a true 2% lift in this design.)
 - Welch t from sufficient statistics: mean = sum/n,
   var = (sumsq − n*mean²)/(n−1), SE = sqrt(var_c/n_c + var_t/n_t),
   Welch–Satterthwaite df.
@@ -98,9 +106,19 @@ data, not simulated into existence.
 ## Rebuild / verify
 
 ```
-python3 src/run_all.py   # generate → db → analysis → charts →
+python3 src/run_all.py   # generate SAMPLE → db → analysis → charts →
                          # workbook → LibreOffice recalc → PDF → checks
+python3 src/run_all.py --skip-generate   # client data already in data/raw
 ```
+
+Inputs are validated before anything is computed or written
+(`src/validate.py`): exact columns, strict integers, governed
+arm/device/customer values, contiguous dates with matching
+weekdays, count ordering, and sums-of-squares consistency
+(`sumsq >= sum^2/n`). Identical re-landed rows are absorbed;
+conflicting duplicates and unknown segment values fail cleanly by
+name. The database is built in a temp file and swapped in only on
+success, so bad input never destroys a good DB.
 
 Checks recompute every headline from the raw CSVs, verify the
 workbook's live formulas after LibreOffice recalculation (zero

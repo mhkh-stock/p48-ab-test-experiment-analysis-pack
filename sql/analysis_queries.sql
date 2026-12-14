@@ -51,8 +51,9 @@ ORDER BY CASE weekday WHEN 'Mon' THEN 1 WHEN 'Tue' THEN 2 WHEN 'Wed' THEN 3
                       ELSE 7 END, arm;
 
 -- 7. Weekly lift (novelty check).
-SELECT (CAST(strftime('%j', date) AS INTEGER)
-        - CAST(strftime('%j', '2026-10-05') AS INTEGER)) / 7 + 1 AS week,
+SELECT CAST((julianday(date)
+             - julianday((SELECT MIN(date) FROM v_daily_totals)))
+            / 7 AS INTEGER) + 1 AS week,
        arm, SUM(assigned) AS assigned, SUM(conversions) AS conversions,
        ROUND(100.0 * SUM(conversions) / SUM(assigned), 3) AS conversion_pct
 FROM v_daily_totals

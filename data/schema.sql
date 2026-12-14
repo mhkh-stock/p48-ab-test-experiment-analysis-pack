@@ -24,7 +24,18 @@ CREATE TABLE daily_segments (
     latency_sumsq_ms2   INTEGER NOT NULL CHECK (latency_sumsq_ms2 >= 0),
     PRIMARY KEY (experiment_id, date, arm, device, customer_type),
     CHECK (conversions <= assigned_visitors),
-    CHECK (refunded_orders <= conversions)
+    CHECK (refunded_orders <= conversions),
+    CHECK (page_errors <= assigned_visitors),
+    CHECK (conversions > 0 OR (revenue_pkr = 0
+                               AND revenue_sumsq_pkr2 = 0)),
+    -- sums of squares must be attainable from real per-visitor
+    -- values (sumsq >= sum^2/n), else every Welch variance is wrong
+    CHECK (conversions = 0
+           OR revenue_sumsq_pkr2 * conversions
+              >= revenue_pkr * revenue_pkr),
+    CHECK (assigned_visitors = 0
+           OR latency_sumsq_ms2 * assigned_visitors
+              >= latency_sum_ms * latency_sum_ms)
 );
 
 CREATE TABLE other_experiments (
@@ -32,7 +43,9 @@ CREATE TABLE other_experiments (
     arm                     TEXT    NOT NULL CHECK (arm IN ('control','treatment')),
     assigned_visitors       INTEGER NOT NULL CHECK (assigned_visitors >= 0),
     conversions             INTEGER NOT NULL CHECK (conversions >= 0),
-    planned_treatment_share REAL    NOT NULL,
+    planned_treatment_share REAL    NOT NULL
+                            CHECK (planned_treatment_share > 0
+                                   AND planned_treatment_share < 1),
     note                    TEXT,
     PRIMARY KEY (experiment_id, arm),
     CHECK (conversions <= assigned_visitors)

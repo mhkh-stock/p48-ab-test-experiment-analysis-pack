@@ -27,7 +27,8 @@ CIs, segment guardrails, and a decision rule written before launch
 > actually work, or is it noise — and should we ship it?"
 
 This pack answers with a number, a range, and a decision: **yes,
-ship — +9.0% relative conversion lift, 95% CI +2.5% to +15.5%,
+ship — +9.0% relative conversion lift, 95% CI +2.4% to +16.0%
+(log risk-ratio CI),
 p=0.007** — and shows every check that could have overturned that
 answer, including two companion tests where the honest answer is
 "broken, rerun" and "inconclusive, we don't know".
@@ -47,7 +48,8 @@ answer, including two companion tests where the honest answer is
 - **Primary: conversion 4.97% → 5.41%** (1,791/36,057 vs
   1,945/35,928), diff **+0.45pp, +9.0% relative**, 95% CI
   **+0.12pp to +0.77pp**, z=2.70, **p=0.007**. Plan on the CI
-  (+2.5% to +15.5% relative), not the point estimate.
+  (+2.4% to +16.0% relative, log risk-ratio method), not the
+  point estimate.
 - **Money agrees.** Revenue per visitor PKR 243 → PKR 262
   (**+PKR 19.34**, 95% CI +0.59 to +38.08, Welch t p=0.043).
   AOV PKR 4,888 → PKR 4,842 is reported descriptively with **no
@@ -74,8 +76,10 @@ answer, including two companion tests where the honest answer is
   relative at day 14 and settled at +9.0% by day 35 (weekly lift
   +13.2%, +21.0%, +3.8%, +2.0%, +5.9% — novelty plus noise).
   Simulation under a true null (20,000 experiments): checking
-  daily and stopping at the first p<0.05 gives a **28.6%
-  false-positive rate**, vs 5.0% for the single fixed-end look.
+  daily and stopping at the first p<0.05 gives a **29.2%
+  false-positive rate** (simulation at the design baseline
+  4.8%, 1,025/arm/day; Monte-Carlo SE ~0.3pp), vs 4.9% for the
+  single fixed-end look.
 - **EXP-02 (banner) is broken, not negative.** 12,480 / 11,520
   assigned vs planned 50/50: chi-square 38.4, p<0.001 — a bot
   filter dropped treatment visitors. Its +0.22pp "effect"
@@ -96,7 +100,7 @@ answer, including two companion tests where the honest answer is
 sample size, run length and ship rule before launch
 (`docs/experiment-design.md`). **SRM before effects**, every time.
 **Primary** two-proportion z-test (pooled SE for z, unpooled for
-the CI); **secondary** revenue-per-visitor Welch t-test from sums
+the diff CI, log risk-ratio CI for relative lift); **secondary** revenue-per-visitor Welch t-test from sums
 and sums of squares; **guardrails** as non-inferiority vs margins;
 **segments** pre-registered and Holm-corrected, with an interaction
 test before claiming effects differ; **fixed run length** (or a
@@ -105,6 +109,11 @@ is the simple conservative version). **Verify:**
 `src/checks.py` recomputes everything from the raw CSVs and
 cross-checks scipy, statsmodels, the SQLite views, the
 LibreOffice-recalculated workbook, the PDF and this README.
+
+**Input discipline:** aggregates are validated before any number
+is computed — unknown arms/segments, duplicate keys, impossible
+sums of squares, non-contiguous dates and mixed-in experiments
+fail cleanly by name; identical re-landed rows are absorbed.
 
 **Limits, stated upfront:** SAMPLE data, one fictional store,
 aggregates (daily × arm × device × customer type) rather than
@@ -133,12 +142,13 @@ else is labelled secondary/segment and corrected.
 | `data/schema.sql` | Aggregate DDL + arm/segment/daily views |
 | `sql/analysis_queries.sql` | 8 queries over the views (rates, SRM inputs, segments, weekday, weekly) |
 | `src/generate_data.py` | Makes the SAMPLE files (seed 48; NOT run on a real client) |
-| `src/build_db.py` / `analysis.py` | Schema → load; design/SRM/tests/segments/peeking → summary JSON + CSVs |
+| `src/validate.py` | Shared input validation: exact columns, strict integers, governed segments, sums-of-squares consistency, duplicate handling — bad input fails cleanly, good DB preserved |
+| `src/build_db.py` / `analysis.py` | Schema → validated load (temp DB, swap on success); design/SRM/tests/segments/peeking → summary JSON + CSVs |
 | `src/build_charts.py` / `build_workbook.py` / `build_report.py` | 4 charts; workbook with live formulas; PDF memo |
 | `src/recalc.py` | Recalculates the workbook in LibreOffice (headless) |
 | `src/checks.py` | Verification suite — independent recompute incl. scipy/statsmodels + LibreOffice recalc |
 | `src/run_all.py` | One-command rebuild + checks |
-| `requirements.txt` | Pinned: `openpyxl==3.1.2`, `reportlab==5.0.1`, `matplotlib==3.6.3`, `numpy==1.26.4`, `scipy==1.11.4`, `statsmodels==0.15.0` (Python 3.12) |
+| `requirements.txt` | Pinned: `openpyxl==3.1.2`, `reportlab==5.0.1`, `matplotlib==3.8.4`, `numpy==1.26.4`, `scipy==1.12.0`, `statsmodels==0.15.0` (verified to install on Python 3.12 in a clean venv) |
 
 ## How it fits together
 
@@ -151,5 +161,9 @@ design doc (pre-registered) ──▶ daily aggregates ──▶ SRM check ─�
 ## Rebuild
 
 ```
-python3 src/run_all.py
+python3 src/run_all.py            # regenerates the SAMPLE data (seed 48)
+python3 src/run_all.py --skip-generate   # client aggregates already in data/raw
 ```
+
+Never run the default rebuild on real client data: the first step
+regenerates the SAMPLE CSVs and would overwrite them.

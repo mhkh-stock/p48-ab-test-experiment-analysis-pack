@@ -50,6 +50,11 @@ never reads the planted truth.
 
 `schema.sql` defines the two tables plus `v_arm_totals`,
 `v_segment_totals`, `v_daily_totals` views (totals defined once).
-`src/build_db.py` loads the CSVs into
-`processed/experiments.db` — a local build artefact, rebuildable
-from the CSVs, not stored in the repo.
+`src/build_db.py` validates the CSVs (`src/validate.py`: exact
+columns, strict integers, governed values, contiguous dates,
+count ordering, sums-of-squares consistency; identical duplicates
+absorbed, conflicts refused) and loads them into
+`processed/experiments.db` via a temp file swapped in only on
+success — a local build artefact, rebuildable from the CSVs, not
+stored in the repo. Bad input fails cleanly and leaves any
+existing database untouched.

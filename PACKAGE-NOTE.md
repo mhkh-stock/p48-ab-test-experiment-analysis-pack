@@ -26,7 +26,8 @@ planted on purpose (mobile-driven effect, novelty-inflated early
 reads, one broken-assignment test, one underpowered test). The
 skill and the method are real, the business is not. The sample
 proves the method works: conversion 4.97% → 5.41% (+9.0% relative,
-95% CI +0.12pp to +0.77pp, p=0.007), SRM p=0.631, guardrails
+95% CI +0.12pp to +0.77pp, +2.4% to +16.0% relative, p=0.007),
+SRM p=0.631, guardrails
 inside margins, decision SHIP — while the broken test (52/48
 split, chi-square 38.4) is caught and refused, and the
 underpowered test is honestly labelled inconclusive with the
@@ -63,7 +64,8 @@ check cannot run and that limit is stated in the memo, not hidden.
 design-to-decision cycle (32,607/arm required, 35 fixed days),
 a shipped effect with its full CI, a segment trap caught by Holm
 correction (raw p=0.025 → Holm p=0.075), a peeking simulation
-(28.6% false positives under daily stopping), a broken test
+(29.2% false positives under daily stopping, simulated at the
+design baseline), a broken test
 refused on SRM, an underpowered test labelled inconclusive with
 its required sample size, and a verification suite that recomputes
 every number three independent ways.
